@@ -1,6 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
+
 # Criando o dataframe
 
 
@@ -29,7 +30,7 @@ dados.suptitle('Análise vendas 1º semestre')
 
 df_vendas_mes = df_melt.groupby('Mês')['Vendas'].sum()
 df_vendas_mes = df_vendas_mes.reset_index()
-print(df_vendas_mes)
+#print(df_vendas_mes)
 
 plt.subplot(4,1,1)
 plt.plot(df_vendas_mes['Mês'],df_vendas_mes['Vendas'],marker='o')
@@ -65,8 +66,9 @@ plt.pie(df_vendas_mes['Vendas'],labels=df_vendas_mes['Mês'],autopct='%1.1f%%',s
 plt.title('Proporção de vendas no mês de Janeiro')
 
 
-plt.savefig('analise_vendas.png')
+
 plt.subplots_adjust(hspace=1.0)
+plt.savefig('analise_vendas.png')
 plt.show()
 
 
